@@ -63,6 +63,9 @@ Brief description.
 - Annotate physical quantities with units as inline comments: `self.force = []  # [N]`
 - No trailing whitespace at end of lines
 - Single blank lines to separate logical sections of code (e.g., between methods, before comments)
+- **Never use double (two consecutive) blank lines.** This overrides PEP 8's convention of two
+  blank lines before top-level `def`/`class` definitions: use a SINGLE blank line there too. One
+  blank line is the maximum anywhere — before function/class definitions, conditionals, or sections.
 - Single blank lines between start of file and first line, and between end of file and last line
 - Single blank lines between beginning of docstring and first line of text, and between last line of text and closing quotes
 - Single blank line between end of function definition and start of docstring/first line of code
@@ -82,8 +85,7 @@ Brief description of this file's purpose.
 
 More detail if needed.
 
-Author: Sean Bowman
-Date:   MM/DD/YYYY
+Sean Bowman [MM/DD/YYYY]
 
 '''
 ```
@@ -292,9 +294,57 @@ st.dataframe(df, use_container_width=True)       # removed
 
 ---
 
+---
+
 ## Philosophy
 
 1. Clarity over cleverness: write code that is easy to read and maintain
 2. Document the "why": comments explain intent, not what the code literally does
 3. Consistency within a file: when editing existing files, match the local style
 4. Ask when uncertain rather than guessing at conventions
+5. Validate the physics: any code producing a physical result carries a validation statement in its
+   module docstring and a re-runnable check under `validation/`. See `model-validation`.
+
+---
+
+## No reader-directed artifacts in deliverables
+
+Code (and any generated final product) must contain only content that belongs in the artifact
+itself. **Exclude anything written as a message from Claude to the user** — the conversation in the
+chat window already carries that.
+
+- No "Note for you:", "next steps for you", "you should run…", "let me know if…", hand-off
+  summaries, or status/meta-commentary about the implementation in docstrings, comments, or code.
+- Docstrings and comments are for any future developer reading the code: describe the *why*,
+  behavior, and constraints — not a recap of the chat or instructions aimed at the user.
+- Setup/usage docs meant for *all* readers (e.g. a README's install steps) are fine; the test is
+  audience: written for the end reader of the artifact = keep; written for the user as a reply to the
+  conversation = leave it in chat only.
+
+This applies equally to generated reports and any other final product.
+
+### No conversational residue
+
+The rule extends beyond reader-directed notes to any phrasing that only makes sense to someone who
+watched the file being written. Comments and docstrings describe the code as it is, not as it changed
+during a session.
+
+| Do not write | Write |
+| --- | --- |
+| `# Now uses an implicit scheme instead of explicit` | `# Implicit scheme: the explicit form is unstable at this CFL` |
+| `# Removed the redundant validation call` | (nothing; the call is gone) |
+| `# Updated per the new requirement` | `# Chamber pressure limited to 500 psi by the tank MEOP` |
+| `'''Refactored version of the original solver.'''` | `'''Newton solver for the mass flow balance.'''` |
+| `# TODO from our discussion: add the two-phase branch` | `# TODO: add the two-phase branch for quality < 1` |
+
+A comment containing "now", "no longer", "previously", "as requested", or "was changed to" is almost
+always describing a diff rather than the code. Rewrite it to state the current behavior and the
+reason for it. Change history belongs in git, not in the source.
+
+Full rule and its prose equivalent: `writing-style`.
+
+---
+
+## Git Commits
+
+- **No co-author attribution.** Never append `Co-Authored-By:` trailers to commit messages.

@@ -67,14 +67,27 @@ Examples to fill in:
 
 ## Validation Approaches
 
-[Add: how models are validated in your codebase]
+Validation is mandatory for every model in this domain. The `model-validation` skill is the
+authority: it carries the source hierarchy, acceptance criteria by model class, the sanity checks
+that apply when no reference exists, and the required disclosure format for an unvalidated model.
+Invoke `/model-validation` alongside this skill whenever building or reporting a result.
 
-Standard approaches to document:
-- Analytical comparison cases (which problems have closed-form solutions you test against)
-- Mesh/particle convergence studies (how refinement affects results)
-- Energy conservation checks
-- Unit verification patterns
-- Known benchmark datasets
+Reference cases that apply most often in this domain:
+
+| Problem | Reference | Expected agreement |
+| --- | --- | --- |
+| Laminar boundary layer | Blasius similarity solution | < 0.5% on Cf and delta |
+| Fully developed laminar pipe flow | Poiseuille, f = 64/Re | < 0.1% |
+| Turbulent pipe friction | Colebrook / Moody chart | < 2% |
+| Compressible duct flow | Isentropic, Fanno, Rayleigh tables (Anderson App. A) | < 1% |
+| Shock capturing | Sod shock tube | Compare against the exact Riemann solution |
+| Incompressible Navier-Stokes solver | Ghia lid-driven cavity, Re = 100, 400, 1000 | Centerline velocity profiles |
+| Transient conduction | Carslaw and Jaeger semi-infinite solid | < 0.5% |
+| Forced convection in a tube | Dittus-Boelter, Gnielinski | Within correlation scatter, 10 to 25% |
+| Fluid properties | NIST REFPROP, cross-checked against CoolProp | < 0.5% away from the critical point |
+
+Always accompany the external comparison with the internal checks: energy and mass conservation
+residuals, mesh or particle convergence, dimensional consistency, and behavior in the limiting cases.
 
 ---
 

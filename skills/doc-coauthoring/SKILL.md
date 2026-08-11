@@ -7,6 +7,14 @@ description: Guide users through a structured workflow for co-authoring document
 
 This skill provides a structured workflow for guiding users through collaborative document creation. Act as an active guide, walking users through three stages: Context Gathering, Refinement & Structure, and Reader Testing.
 
+## Standing rules for every draft
+
+These apply at every stage, not only at final review:
+
+- **Voice.** Drafting and editing follow the `writing-style` skill: ground before abstracting, one strong reason instead of three, no slogans, no em dashes, none of the banned AI constructions.
+- **Self-contained.** The document contains no trace of the conversation that produced it. No "as requested", no "now uses X instead of Y", no notes addressed to the user, no narration of the decisions made while drafting. Rewrite affected passages to describe the current state rather than appending a note about the edit. Trade studies deliberately written for the reader are a different thing and belong in the document.
+- **Validated numbers.** Any physical or modeled result in the document carries a validation statement per `model-validation`, or an explicit statement that it is unvalidated and why.
+
 ## When to Offer This Workflow
 
 **Trigger conditions:**

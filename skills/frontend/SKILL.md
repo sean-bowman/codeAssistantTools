@@ -92,8 +92,16 @@ fig = go.Figure()
 fig.add_trace(go.Scatter(x=xData, y=yData, name='Isp vs O/F'))
 fig.update_layout(xaxis_title='O/F [-]', yaxis_title='Isp [s]')
 
-st.plotly_chart(fig, use_container_width=True)   # always use use_container_width
+st.plotly_chart(fig, width='stretch')   # fill the container width
 ```
+
+**Never use `use_container_width`** — it is deprecated and removed after 2025-12-31. Use the
+`width` parameter instead, on `st.plotly_chart`, `st.dataframe`, `st.button`, `st.image`, etc.:
+
+- `use_container_width=True`  → `width='stretch'`
+- `use_container_width=False` → `width='content'`
+
+This applies to all Streamlit elements that accept `width`, not just Plotly charts.
 
 ### Authentication
 

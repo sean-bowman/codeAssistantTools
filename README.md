@@ -67,6 +67,8 @@ pre-loaded for an entire class of tasks does.
 | `propulsion` | `/propulsion` | Rocket engine design, combustion, feed systems, injectors, nozzles, turbopumps |
 | `thermo-fluids` | `/thermo-fluids` | Fluid dynamics, heat transfer, thermodynamics, CFD, SPH simulation |
 | `code-style` | `/code-style` | Personal coding standards: naming, formatting, language-specific rules |
+| `model-validation` | `/model-validation` | Validating physics and engineering models against verified sources; acceptance criteria, sanity checks, disclosure when validation is impossible |
+| `writing-style` | `/writing-style` | Prose voice for documents, reports, and comments; banned AI constructions; self-contained deliverables |
 | `additive-manufacturing` | `/additive-manufacturing` | AM process selection, GRCop-42, LPBF/EB-PBF/DED, service bureaus, material qualification |
 | `conceptual-vehicle-design` | `/conceptual-vehicle-design` | Vehicle sizing, staging trades, nozzle AR selection, PMF, CEA integration |
 | `engineering-management` | `/engineering-management` | Org design, RE roles, career ladders, compensation benchmarking, leadership |
@@ -121,6 +123,23 @@ feed systems, and structures.
 
 The skill carries the org structure, industry compensation data, and the RE role ladder,
 so the output is calibrated to the actual market rather than generic job board language.
+
+---
+
+#### Standing up a new regen cooling model
+
+```text
+/thermo-fluids
+/model-validation
+Write a 1D regenerative cooling model for a rectangular channel: Dittus-Boelter on the
+coolant side, 1D conduction through the wall, Bartz on the gas side.
+```
+
+The result comes back with a validation section rather than just a wall temperature. The
+correlation implementations are checked against their published worked examples, the solver is
+checked against a closed-form conduction case, and any part of the model with no available
+reference is called out as unvalidated with the specific test that would close the gap. Without
+the skill, the model runs and prints a number that nobody has any reason to trust.
 
 ---
 
@@ -181,6 +200,8 @@ available and when to apply them:
 | `propulsion` | `/propulsion` | Engine design, combustion, feed systems, nozzles |
 | `thermo-fluids` | `/thermo-fluids` | Fluid dynamics, heat transfer, thermodynamics, CFD |
 | `code-style` | `/code-style` | Code review, new code, style questions |
+| `model-validation` | `/model-validation` | Writing or reporting any physics/engineering model result |
+| `writing-style` | `/writing-style` | Any prose you will sign or ship: reports, docs, READMEs, comments |
 | `additive-manufacturing` | `/additive-manufacturing` | AM process selection, GRCop-42, LPBF/DED |
 | `conceptual-vehicle-design` | `/conceptual-vehicle-design` | Vehicle sizing, staging trades, nozzle AR |
 | `engineering-management` | `/engineering-management` | Org design, roles, compensation, leadership |
